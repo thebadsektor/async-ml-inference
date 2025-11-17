@@ -30,6 +30,7 @@ if not is_broker_running():
     exit()
 
 audio = Celery("audio", broker=get_broker_url(), backend=get_backend_url())
+audio.config_from_object('src.workers.audio.config')
 
 
 @audio.task(bind=True, name="audio.audio_length")
